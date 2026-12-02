@@ -7,6 +7,23 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## SPA Authentication (Sanctum)
+
+This backend now exposes native auth endpoints for your React frontend:
+
+- `POST /api/register`
+- `POST /api/login`
+- `POST /api/logout`
+- `GET /api/user` (authenticated)
+
+For local development, set these env values (see `.env.example`):
+
+- `SANCTUM_STATEFUL_DOMAINS`
+- `CORS_ALLOWED_ORIGINS`
+- `SESSION_DOMAIN`
+
+In production, set them to your real frontend/backend domains and keep `supports_credentials=true` in CORS so cookie-based auth works.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
