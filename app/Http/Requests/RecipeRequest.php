@@ -12,7 +12,7 @@ class RecipeRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,6 @@ class RecipeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // The fields are ['title', 'author', 'category', 'description', 'prep_time', 'portions', 'ingredients', 'instructions', 'image', 'video']
             'title' => 'required|string|max:255',
             'author' => 'nullable|string|max:255',
             'category' => 'nullable|string|max:255',
