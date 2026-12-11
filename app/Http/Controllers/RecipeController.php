@@ -2,59 +2,53 @@
 
 namespace App\Http\Controllers;
 
-use App\Traits\ApiResponses;
 use App\Http\Requests\RecipeRequest;
 use App\Models\Recipe;
-use Illuminate\Http\JsonResponse;
+use App\Services\RecipeService;
+use App\Traits\ApiResponses;
 
 class RecipeController extends Controller
 {
     use ApiResponses;
-    /**
-     * Display a listing of the resource.
-     */
+
+    public function __construct(private RecipeService $recipeService)
+    {
+    }
+
     public function index()
     {
-        // Return a list of all recipes
-        return $this->success(Recipe::all(), 'Recipes retrieved successfully');
+        return $this->success(Recipe::all(), 'Oppskrifter hentet.');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(RecipeRequest $request)
     {
-        $validated = $request->validated();
+        $recipe = $this->recipeService->create($request, (int) auth()->id());
 
-        $recipe = Recipe::create($validated);
-        return $this->success($recipe, 'Recipe created successfully', 201);
+        if (!$recipe) return $this->error('Kunne ikke opprette oppskrift.');
+
+        return $this->success($recipe->load('media'), 'Oppskrift opprettet.', 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Recipe $recipe)
     {
-        return $this->success($recipe);
+        return $this->success($recipe->load('media', 'createdBy', 'updatedBy'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(RecipeRequest $request, Recipe $recipe)
     {
-        $validated = $request->validated();
+        $recipe = $this->recipeService->update($request, $recipe, (int) auth()->id());
 
-        $recipe->update($validated);
-        return $this->success($recipe, 'Recipe updated successfully');
+        if (!$recipe) return $this->error('Kunne ikke oppdatere oppskrift.');
+
+        return $this->success($recipe->load('media'), 'Oppskrift oppdatert.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Recipe $recipe)
     {
-        $recipe->delete();
-        return $this->success(null, 'Recipe deleted successfully', 204);
+        abort_if($recipe->created_by !== auth()->id(), 403, 'Kun forfatteren kan slette denne oppskriften.');
+        $this->recipeService->delete($recipe);
+
+        return $this->success(null, 'Oppskrift slettet.', 204);
     }
 }
+

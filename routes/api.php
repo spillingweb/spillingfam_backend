@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -18,5 +20,9 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
-// Recipes
-Route::apiResource('/recipes', RecipeController::class)->middleware('auth:sanctum');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('/recipes', RecipeController::class);
+    Route::apiResource('/histories', HistoryController::class);
+    Route::apiResource('/documents', DocumentController::class);
+    Route::get('/documents/{document}/file', [DocumentController::class, 'file']);
+});

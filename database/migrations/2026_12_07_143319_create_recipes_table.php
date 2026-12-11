@@ -17,15 +17,15 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->string('title');
+            $table->string('display_image')->nullable();
             $table->text('instructions');
-            $table->string('image')->nullable();
             $table->string('category')->nullable();
-            $table->string('author')->nullable();
             $table->text('description')->nullable();
             $table->string('prep_time')->nullable();
             $table->string('portions')->nullable();
             $table->text('ingredients')->nullable();
-            $table->string('video')->nullable();
+            $table->foreignId('created_by')->constrained('users');
+            $table->foreignId('updated_by')->nullable()->constrained('users');
         });
     }
 

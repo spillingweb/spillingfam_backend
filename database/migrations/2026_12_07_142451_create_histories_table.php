@@ -14,6 +14,12 @@ return new class extends Migration
         Schema::create('histories', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('title');
+            $table->unsignedSmallInteger('year')->nullable();
+            $table->date('date')->nullable();
+            $table->text('content')->nullable();
+            $table->foreignId('created_by')->constrained('users');
+            $table->foreignId('updated_by')->nullable()->constrained('users');
         });
     }
 

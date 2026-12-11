@@ -4,9 +4,24 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['title', 'author', 'category', 'description', 'prep_time', 'portions', 'ingredients', 'instructions', 'image', 'video'])]
+#[Fillable(['title', 'category', 'description', 'prep_time', 'portions', 'ingredients', 'instructions', 'display_image'])]
 class Recipe extends Model
 {
-    //
+    public function media(): HasMany
+    {
+        return $this->hasMany(RecipeMedia::class)->orderBy('sort_order');
+    }
+
+    public function createdBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
 }

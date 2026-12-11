@@ -14,6 +14,16 @@ return new class extends Migration
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('title');
+            $table->string('category')->nullable();
+            $table->text('description')->nullable();
+            $table->longText('transcription_text')->nullable();
+            $table->boolean('is_ai_transcribed')->default(false);
+            $table->unsignedSmallInteger('year')->nullable();
+            $table->date('date')->nullable();
+            $table->string('file');
+            $table->foreignId('created_by')->constrained('users');
+            $table->foreignId('updated_by')->nullable()->constrained('users');
         });
     }
 
