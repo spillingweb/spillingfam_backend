@@ -21,10 +21,16 @@ class RecipeService
 
         try {
             return DB::transaction(function () use ($request, $userId, &$createdFilePaths) {
-                $recipe = Recipe::create(
-                    $request->safe()->except(['display_image', 'remove_display_image', 'images', 'videos', 'media_ids_to_delete'])
-                    + ['created_by' => $userId]
-                );
+                $recipeData = $request->safe()->except([
+                    'display_image',
+                    'remove_display_image',
+                    'images',
+                    'videos',
+                    'media_ids_to_delete',
+                ]);
+                $recipeData['created_by'] = $userId;
+
+                $recipe = Recipe::create($recipeData);
 
                 if ($request->hasFile('display_image')) {
                     $displayImagePath = $this->imageCompressionService->compressAndStoreImage(
@@ -54,10 +60,16 @@ class RecipeService
 
         try {
             DB::transaction(function () use ($request, $recipe, $userId, &$createdFilePaths, &$filesToDeleteAfterCommit) {
-                $recipe->update(
-                    $request->safe()->except(['display_image', 'remove_display_image', 'images', 'videos', 'media_ids_to_delete'])
-                    + ['updated_by' => $userId]
-                );
+                $recipeData = $request->safe()->except([
+                    'display_image',
+                    'remove_display_image',
+                    'images',
+                    'videos',
+                    'media_ids_to_delete',
+                ]);
+                $recipeData['updated_by'] = $userId;
+
+                $recipe->update($recipeData);
 
                 if ($request->boolean('remove_display_image') && $recipe->display_image) {
                     $filesToDeleteAfterCommit[] = $recipe->display_image;

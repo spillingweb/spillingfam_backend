@@ -22,6 +22,7 @@ Route::get('/user', function (Request $request) {
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('/recipes', RecipeController::class);
+    Route::get('/recipes/{recipe}/display-image', [RecipeController::class, 'displayImage']);
     Route::apiResource('/histories', HistoryController::class);
     Route::apiResource('/documents', DocumentController::class);
     Route::get('/documents/{document}/file', [DocumentController::class, 'file']);

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['title', 'category', 'description', 'prep_time', 'portions', 'ingredients', 'instructions', 'display_image'])]
+#[Fillable(['title', 'category', 'description', 'prep_time', 'portions', 'ingredients', 'instructions', 'display_image', 'created_by', 'updated_by'])]
 class Recipe extends Model
 {
     public function media(): HasMany
